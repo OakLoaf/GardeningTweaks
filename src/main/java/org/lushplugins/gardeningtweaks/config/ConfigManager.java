@@ -59,7 +59,7 @@ public class ConfigManager {
 
     public void updateModule(ConfigurationSection modulesSection, String moduleId, Callable<Module> module) {
         GardeningTweaks plugin = GardeningTweaks.getInstance();
-        if (modulesSection.getBoolean(moduleId.replace("_", "-"), false)) {
+        if (modulesSection.getBoolean(moduleId.toLowerCase(java.util.Locale.ROOT).replace("_", "-"), false)) {
             if (plugin.getModule(moduleId) == null) {
                 try {
                     plugin.registerModule(moduleId, module.call());

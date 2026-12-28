@@ -110,7 +110,10 @@ public final class GardeningTweaks extends SpigotPlugin {
     }
 
     public void unregisterModule(String id) {
-        modules.remove(id);
+        Module module = modules.remove(id);
+        if (module != null) {
+            module.disable();
+        }
     }
 
     public Hook getHook(String id) {
